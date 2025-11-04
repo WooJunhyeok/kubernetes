@@ -1,0 +1,18 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: mongodb-pod
+spec:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app: tensorflow
+          topologyKey: "kubernetes.io/hostname"
+  containers:
+    - name: mongo
+      image: mongo
+      ports:
+        - containerPort: 27017
+

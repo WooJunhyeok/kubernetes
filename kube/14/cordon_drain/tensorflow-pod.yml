@@ -1,0 +1,12 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: tensorflow-pod
+spec:
+  nodeSelector:
+    disktype: ssd
+    gpu: "true"
+  containers:
+    - name: jupyter
+      image: tensorflow/tensorflow:nightly-jupyter
+
